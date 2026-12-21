@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Columbia Gorge Trails: a Python and Django project overview covering saved trails, interactive maps, public data integrations, and CodeAtlas analysis.">
+  <meta name="theme-color" content="#294532">
+  <title>Columbia Gorge Trails · Python & Django project</title>
+  <link rel="icon" href="assets/trail-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/overview.css">
+  <script src="assets/overview.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="project-label"><div>The Tech Academy <span aria-hidden="true">|</span> Python and Django student project</div></div>
+  <header class="site-header">
+    <div class="header-inner"><a class="wordmark" href="#top" aria-label="Columbia Gorge Trails overview home"><img src="assets/trail-mark.svg" alt="" width="48" height="48"><span>Columbia Gorge Trails<small>Project documentation</small></span></a></div>
+  </header>
+  <div class="landscape-banner"><img src="assets/gorge.jpg" alt="The Columbia River winding between green hills and basalt cliffs" width="1280" height="853"></div>
+  <div class="page-shell">
+  <aside class="sidebar" aria-label="Project navigation and details">
+    <nav aria-label="Overview sections">
+      <h2>Project information</h2>
+      <a href="#top">Overview</a><a href="#application">Application features</a><a href="#architecture">Django request handling</a><a href="#design">Code design documents</a><a href="#data">Data sources</a><a href="#codeatlas">CodeAtlas analysis</a><a href="#decisions">Implementation details</a><a href="#technology">Technologies and future work</a>
+    </nav>
+    <section class="project-facts" aria-labelledby="project-facts-title"><h2 id="project-facts-title">Project details</h2><dl><dt>Application</dt><dd>ColumbiaGorgeTrails</dd><dt>Language and framework</dt><dd>Python / Django</dd><dt>Database</dt><dd>SQLite</dd><dt>Mapping library</dt><dd>Leaflet</dd><dt>Area of interest</dt><dd>Columbia River Gorge<br>Oregon and Washington</dd></dl></section>
+  </aside>
+  <main id="main">
+    <p class="breadcrumb">Project documentation <span aria-hidden="true">/</span> Overview</p>
+    <section class="hero" id="top" aria-labelledby="project-title">
+      <div class="hero-copy">
+        <h1 id="project-title">Project overview</h1>
+        <p class="hero-description">Columbia Gorge Trails is a Django application for finding and saving trail information in the Columbia River Gorge.</p>
+        <p>A Python and Django application that brings trail routes, trailheads, camping locations, and hiking-guide facts into a saved collection.</p>
+      </div>
+      <figure class="hero-visual">
+        <a href="assets/app-home.jpg" aria-label="Open full screenshot of the trail directory"><img src="assets/app-home.jpg" alt="Running Django app showing saved trail lines, trailhead markers, a five-mile search circle, and nearby trails" width="1120" height="970"></a>
+        <figcaption>Application home page: saved trail routes and trailheads. Select the image to view the full screenshot.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="application" aria-labelledby="application-title">
+      <div class="section-heading"><h2 id="application-title">Application features</h2><p>The app connects geographic discovery with ordinary database tasks: creating a trail, reading its details, editing notes, and keeping downloaded information up to date.</p></div>
+      <div class="feature-grid">
+        <article><h3>Explore saved places</h3><p>Inspect route geometry, trailhead markers, and camping locations. Choose a center and a 5, 10, 25, or 50-mile radius, then adjust how many items the map displays.</p></article>
+        <article><h3>Maintain a trail collection</h3><p>Create, view, edit, and delete trail records. Store distance, elevation gain, difficulty, route type, notes, and a favorite flag, with optional links to a confirmed trailhead.</p></article>
+        <article><h3>Review source records</h3><p>Download provider records, inspect their attributes, and confirm which trail they belong to. Nearby records remain candidates until their associations are reviewed.</p></article>
+        <article><h3>Download and update data</h3><p>Request downloads explicitly and review their history. Switch between street and topographic backgrounds, or enable NOAA radar with the imagery’s reported time.</p></article>
+      </div>
+      <div class="gallery">
+        <figure><a href="assets/app-details.jpg"><img src="assets/app-details.jpg" loading="lazy" width="1120" height="970" alt="Angels Rest detail page with its saved route, confirmed trailhead, and trail information"></a><figcaption><strong>Trail details page.</strong> Displays saved trail information, route geometry, and source details.</figcaption></figure>
+        <figure><a href="assets/app-edit.jpg"><img src="assets/app-edit.jpg" loading="lazy" width="1120" height="970" alt="Edit Angels Rest form with trail fields, notes, favorites, and source download controls"></a><figcaption><strong>Edit trail page.</strong> Provides editable trail fields and controls for downloading and reviewing source records.</figcaption></figure>
+      </div>
+      <p class="margin-note">Map distances are approximate straight-line distances to saved geometry or a confirmed trailhead. Saved routes and radar imagery do not establish current trail access conditions.</p>
+    </section>
+
+    <section class="architecture-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="section-heading"><h2 id="architecture-title">Django request handling</h2><p>Open <code>/ColumbiaGorgeTrails/trails/5/</code> and Django builds the Angels Rest details page. Select a step to see its responsibility and the corresponding code.</p></div>
+      <div class="request-explorer">
+        <div class="request-steps" role="group" aria-label="Django request steps">
+          <button type="button" data-step="route" aria-pressed="true"><span>01</span>URL route</button><span class="flow-arrow" aria-hidden="true">→</span>
+          <button type="button" data-step="view" aria-pressed="false"><span>02</span>View</button><span class="flow-arrow" aria-hidden="true">→</span>
+          <button type="button" data-step="model" aria-pressed="false"><span>03</span>Model</button><span class="flow-arrow" aria-hidden="true">→</span>
+          <button type="button" data-step="context" aria-pressed="false"><span>04</span>Context</button><span class="flow-arrow" aria-hidden="true">→</span>
+          <button type="button" data-step="template" aria-pressed="false"><span>05</span>Template</button><span class="flow-arrow" aria-hidden="true">→</span>
+          <button type="button" data-step="response" aria-pressed="false"><span>06</span>Response</button>
+        </div>
+        <div class="request-detail" aria-live="polite" aria-atomic="true">
+          <div><p class="eyebrow" id="step-file">ColumbiaGorgeTrails/urls.py</p><h3 id="step-title">Choose the function for this address.</h3><p id="step-description">The parent project adds /ColumbiaGorgeTrails/. The app’s trails/&lt;int:pk&gt;/ route captures 5 as pk and selects views.trail_details.</p></div>
+          <pre><code id="step-code">path('trails/&lt;int:pk&gt;/',
+     views.trail_details,
+     name='details')</code></pre>
+        </div>
+      </div>
+      <details class="reference-details"><summary>Read the complete request reference</summary><div class="table-scroll"><table><caption>The responsibilities in your notes, matched to the actual app</caption><thead><tr><th scope="col">Piece</th><th scope="col">Responsibility</th><th scope="col">Example in this app</th></tr></thead><tbody>
+        <tr><th scope="row">URL route</th><td>Decide which function handles an address.</td><td><code>trails/&lt;int:pk&gt;/</code> selects <code>trail_details</code>.</td></tr>
+        <tr><th scope="row">View</th><td>Coordinate work for the request.</td><td>Load the trail, prepare map data and saved facts, and render the page.</td></tr>
+        <tr><th scope="row">Model</th><td>Describe stored data and provide database operations.</td><td><code>Trail.objects.select_related('trailhead')</code> provides the queryset used to retrieve trail 5.</td></tr>
+        <tr><th scope="row">Context</th><td>Give prepared data names the template can use.</td><td><code>{'trail': trail, 'map_data': map_data, …}</code></td></tr>
+        <tr><th scope="row">Template</th><td>Describe how the page presents those values.</td><td><code>&lt;h2&gt;{{ trail.name }}&lt;/h2&gt;</code></td></tr>
+        <tr><th scope="row">Response</th><td>Carry the finished page to the browser.</td><td><code>render()</code> returns an HTML response; JavaScript adds the interactive map.</td></tr>
+      </tbody></table></div></details>
+      <div class="model-summary"><div><h3>Data model relationships</h3><p>A trailhead can serve several trails. A trail can also exist before its trailhead or outside-source matches have been confirmed.</p></div><div class="relations"><p><code>Trailhead</code><span>1 → many · optional link</span><code>Trail</code></p><p><code>Trail</code><span>1 → many · optional links</span><code>TrailSourceRecord</code></p><p class="independent-models"><code>Campground</code><code>DownloadRun</code><span>Separate location and download-history records</span></p></div></div>
+    </section>
+
+    <section class="section" id="design" aria-labelledby="design-title">
+      <div class="section-heading"><h2 id="design-title">Code design documents</h2><p>These CodeAtlas exports document the application’s user choices and request flow. The application overview gives the main paths; the complete flowchart expands the database, download, validation, and response steps.</p></div>
+      <div class="design-documents">
+        <figure class="design-document">
+          <a class="design-preview" href="design-diagrams.html?diagram=overview" aria-label="View application overview diagram with zoom controls"><img src="assets/codeatlas-application-overview.png" alt="CodeAtlas application overview connecting saved trail information, user choices, searches and updates, edit validation, and displayed results" loading="lazy" width="2746" height="2712"></a>
+          <figcaption><h3>Application overview</h3><p>Browsing saved trails, requesting updates, validating edits, and displaying saved results or messages.</p><p class="document-links"><a href="design-diagrams.html?diagram=overview">View application overview</a><a href="assets/codeatlas-application-overview.png" download="applicationoverview.png">Download PNG</a></p></figcaption>
+        </figure>
+        <figure class="design-document">
+          <a class="design-preview" href="design-diagrams.html?diagram=complete" aria-label="View complete application flowchart with zoom controls"><img src="assets/codeatlas-complete-flowchart.png" alt="Complete CodeAtlas flowchart showing user stories, request handling, saved trail operations, provider downloads, error handling, and the final page or map-data response" loading="lazy" width="5115" height="6256"></a>
+          <figcaption><h3>Complete application flowchart</h3><p>The detailed flow from an application request through saved-record operations, source downloads, validation, and the final page or map-data response.</p><p class="document-links"><a href="design-diagrams.html?diagram=complete">View complete flowchart</a><a href="assets/codeatlas-complete-flowchart.png" download="completediagram.png">Download PNG</a></p></figcaption>
+        </figure>
+      </div>
+      <details class="reference-details"><summary>Reading the diagrams</summary><ul><li>The application overview centers on the user’s next choice: browse, request a search or update, or edit a saved trail.</li><li>Valid edits are saved; invalid edits return a correction message.</li><li>The complete flowchart separates saved-record reads from explicitly requested searches and downloads.</li><li>The download path includes HTTP checks, JSON or guide-HTML validation, pagination, and saving complete source batches.</li><li>Error paths account for failures, waiting periods, partial results, and retaining completed batches.</li></ul></details>
+      <p class="margin-note">Original CodeAtlas PNG exports are included at full resolution. These documents describe application flow; they are separate from the static inventory counts below and do not report executed tests.</p>
+    </section>
+
+    <section class="section" id="data" aria-labelledby="data-title">
+      <div class="section-heading"><h2 id="data-title">Data sources</h2><p>Provider IDs, raw attributes, geometry, and check times are preserved locally. Ordinary home and details requests use saved records; explicit download actions contact the trail-data providers.</p></div>
+      <div class="data-flow" aria-label="Data import workflow"><span>Public APIs & guide HTML</span><b aria-hidden="true">→</b><span>Validate & normalize</span><b aria-hidden="true">→</b><span>Save source records</span><b aria-hidden="true">→</b><span>Review associations</span><b aria-hidden="true">→</b><span>Present on the map</span></div>
+      <div class="table-scroll"><table class="sources-table"><caption>Configured data-source endpoints, verified in the app’s source code</caption><thead><tr><th scope="col">Source</th><th scope="col">What it supplies</th><th scope="col">Configured endpoint</th></tr></thead><tbody>
+        <tr><th scope="row">USDA Forest Service trails</th><td>Trail attributes and route geometry</td><td><a href="https://apps.fs.usda.gov/fsgisx05/rest/services/wo_nfs_gtac/IVMQuery/MapServer/2/query">USFS trails query ↗</a></td></tr>
+        <tr><th scope="row">USDA Forest Service recreation</th><td>Regional trailheads and camping locations</td><td><a href="https://apps.fs.usda.gov/fsgisx05/rest/services/wo_nfs_gtac/IVMRecreation/MapServer/0/query">USFS recreation query ↗</a></td></tr>
+        <tr><th scope="row">Gorge recreation sites</th><td>Original Gorge trailhead records</td><td><a href="https://services8.arcgis.com/PsRQvjiKhzBVQV7V/ArcGIS/rest/services/RecSites/FeatureServer/0/query">Recreation sites query ↗</a></td></tr>
+        <tr><th scope="row">Columbia River Gorge boundary</th><td>National Scenic Area polygon</td><td><a href="https://services7.arcgis.com/xtfQPw7zwSRPkcfN/ArcGIS/rest/services/NationalScenicArea/FeatureServer/0/query">Boundary query ↗</a></td></tr>
+        <tr><th scope="row">Washington RCO</th><td>Washington trail attributes and geometry</td><td><a href="https://services2.arcgis.com/TGEC20q86HQAeMS6/arcgis/rest/services/WA_RCO_Trails_Database_Public_View/FeatureServer/0/query">RCO trails query ↗</a></td></tr>
+        <tr><th scope="row">OpenStreetMap / Overpass</th><td>Trails and camping locations</td><td><a href="https://overpass-api.de/api/interpreter">Overpass interpreter ↗</a></td></tr>
+        <tr><th scope="row">NOAA / National Weather Service</th><td>Radar imagery and image timestamps</td><td><a href="https://opengeo.ncep.noaa.gov/geoserver/conus/conus_bref_qcd/ows">Radar WMS endpoint ↗</a></td></tr>
+        <tr><th scope="row">Oregon Hikers</th><td>Saved hiking-guide facts parsed with Beautiful Soup</td><td><a href="https://www.oregonhikers.org/field_guide/Angels_Rest_Hike">Angels Rest Hike ↗</a></td></tr>
+      </tbody></table></div>
+      <p class="margin-note">These links identify configured services; they are not a live availability report. ArcGIS queries, Overpass, and WMS requests require the parameters supplied by the app.</p>
+      <details class="reference-details"><summary>Map backgrounds are a separate integration</summary><p>Leaflet requests background tiles in the browser. The app overlays locally saved routes and locations on top; radar is requested separately when enabled.</p><div class="table-scroll"><table><thead><tr><th scope="col">Background</th><th scope="col">URL template</th></tr></thead><tbody><tr><th scope="row"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></th><td><code>https://tile.openstreetmap.org/{z}/{x}/{y}.png</code></td></tr><tr><th scope="row"><a href="https://opentopomap.org/">OpenTopoMap</a></th><td><code>https://tile.opentopomap.org/{z}/{x}/{y}.png</code></td></tr></tbody></table></div></details>
+    </section>
+
+    <section class="atlas-section" id="codeatlas" aria-labelledby="atlas-title">
+      <div class="atlas-heading"><h2 id="atlas-title">CodeAtlas analysis</h2><p>Observed in the local <strong>TreeShape — Code Atlas</strong> app on December 21, 2026. The selected scope was <code>ColumbiaGorgeTrails</code>, with .gitignore filtering enabled.</p></div>
+      <div class="table-scroll"><table class="metrics"><caption>CodeAtlas inventory of the selected app folder</caption><thead><tr><th scope="col">Measure</th><th scope="col">Count</th><th scope="col">Notes</th></tr></thead><tbody><tr><th scope="row">Code files parsed</th><td>53</td><td>8 files reported skipped</td></tr><tr><th scope="row">Detected functions</th><td>189</td><td>75 Python; 114 JavaScript</td></tr><tr><th scope="row">Local script files</th><td>9</td><td>0 inline script blocks detected</td></tr><tr><th scope="row">CSS selector rules</th><td>211</td><td>1 project stylesheet</td></tr></tbody></table></div>
+      <div class="atlas-reading"><div><h3>Code organization</h3><p>Python modules separate provider access, imports, geometry, download coordination, and request handling. The nine JavaScript files organize map behavior, location selection, distance calculations, radar, background searches, and visual effects.</p><p>The developer inventory also reports <strong>577 static script call sites</strong> and <strong>10 native forms</strong>. Its document selector lists 13 Django templates.</p><p class="margin-note">Function-flow counts include detected callbacks and lambdas. They describe the parser’s snapshot, not runtime workload.</p></div></div>
+      <details class="atlas-details"><summary>Explore the module responsibilities</summary><div class="module-grid"><article><h4>Request & presentation</h4><code>urls.py · views.py · forms.py</code><p>Dispatch requests, validate input, and prepare templates or JSON responses.</p></article><article><h4>Provider access</h4><code>trail_api.py · rco_api.py<br>overpass_api.py · guide_source.py</code><p>Read API responses and extract structured guide facts.</p></article><article><h4>Imports & downloads</h4><code>gorge_import.py · source_import.py<br>download_service.py · area_download.py</code><p>Save records, coordinate explicit downloads, and record outcomes.</p></article><article><h4>Map & review logic</h4><code>map_utils.py · trail_matching.py<br>source_review.py · scripts/*.js</code><p>Prepare geometry, propose matches, and coordinate map interactions.</p></article></div></details>
+      <details class="atlas-details"><summary>How to interpret these measurements</summary><ul><li>Static counts are an inventory of loaded source. They are not execution counts, performance measurements, test coverage, or a quality score.</li><li>Django renders form widgets and static asset paths at runtime. CodeAtlas reports only two literal fields and labels some <code>{% static … %}</code> references “Missing,” even while listing their local files. These results need framework-aware interpretation.</li><li>Call relationships and flowcharts can leave runtime dispatch and implicit exceptions unresolved. A displayed call count does not prove every call is reachable.</li><li>This is a captured snapshot. It stays readable on GitHub Pages without a connection to the local CodeAtlas server.</li></ul><a class="snapshot-link" href="data/codeatlas-snapshot.json">Read the recorded analysis data ↗</a></details>
+    </section>
+
+    <section class="section" id="decisions" aria-labelledby="decisions-title">
+      <div class="section-heading"><h2 id="decisions-title">Implementation details</h2><p>The implementation handles repeated imports, unreliable providers, coordinate conventions, and background map updates.</p></div>
+      <div class="story-list">
+        <article class="story"><span class="story-index">01</span><div><h3>Refresh downloaded data without losing edits.</h3><p>An imported route may be checked repeatedly while someone adds notes or marks it as a favorite. Imports match the provider URL and record ID, update downloaded attributes and geometry, and preserve manual collection fields and confirmed trailhead links.</p><p class="result"><strong>Result:</strong> source refreshes can update the map while retaining the user’s saved work.</p><details><summary>Implementation evidence</summary><p><code>gorge_import.py:115–153</code> separates provider-owned updates from editable fields. <code>models.py</code> stores successful-check and source-change timestamps separately.</p></details></div></article>
+        <article class="story"><span class="story-index">02</span><div><h3>Keep useful results when one provider fails.</h3><p>Area downloads involve several services, each with its own failures and rate limits. The download controller records per-source outcomes, keeps successful batches, persists retry cooldowns, and uses a database constraint to prevent overlapping runs.</p><p class="result"><strong>Result:</strong> download history can distinguish complete, partial, and failed work instead of treating every search as all-or-nothing.</p><details><summary>Implementation evidence</summary><p><code>download_service.py:20</code> coordinates the run; <code>download_service.py:170</code> stores cooldown information. <code>area_download.py:93–134</code> records provider results and retains successful imports.</p></details></div></article>
+        <article class="story"><span class="story-index">03</span><div><h3>Distinguish a route point from a trail entrance.</h3><p>ArcGIS geometry uses longitude/latitude order, while Leaflet expects latitude/longitude. Map utilities convert valid points, reject malformed paths, and identify a confirmed trailhead separately from an arbitrary point along a route.</p><p class="result"><strong>Result:</strong> the map’s marker and distance labels explain what the stored location actually represents.</p><details><summary>Implementation evidence</summary><p><code>map_utils.py:35–63</code> prepares coordinates and marker meaning. <code>scripts/trail-distance.js:66–123</code> finds an approximate nearest route point, with a confirmed-trailhead fallback.</p></details></div></article>
+        <article class="story"><span class="story-index">04</span><div><h3>Refresh map layers while keeping the view.</h3><p>The area-search script submits the form in the background, receives a status message, rereads saved map data, and dispatches an update event. Existing map layers redraw without replacing the entire page.</p><p class="result"><strong>Result:</strong> newly saved results appear while the map keeps its current view. Radar similarly pins visible tiles to a single reported image time.</p><details><summary>Implementation evidence</summary><p><code>scripts/area-search.js:173–223</code> handles background search and refresh. <code>scripts/weather-radar.js:128–134</code> ignores stale replies and applies the provider’s timestamp.</p></details></div></article>
+      </div>
+    </section>
+
+    <section class="closing-section" id="technology" aria-labelledby="technology-title">
+      <div class="section-heading"><h2 id="technology-title">Technologies and future work</h2><p>The stack combines server-rendered pages, a relational database, explicit data imports, and focused JavaScript modules for the map.</p></div>
+      <div class="closing-grid"><div><div class="table-scroll"><table><caption>App technologies and official documentation</caption><thead><tr><th scope="col">Technology</th><th scope="col">Project version / use</th></tr></thead><tbody><tr><th scope="row"><a href="https://docs.python.org/3.11/">Python ↗</a></th><td>3.11.9 · application language</td></tr><tr><th scope="row"><a href="https://docs.djangoproject.com/en/5.0/">Django ↗</a></th><td>5 · routes, forms, ORM, templates</td></tr><tr><th scope="row"><a href="https://requests.readthedocs.io/en/latest/">Requests ↗</a></th><td>2.31.0 · HTTP provider requests</td></tr><tr><th scope="row"><a href="https://www.crummy.com/software/BeautifulSoup/bs4/doc/">Beautiful Soup ↗</a></th><td>4.12.2 · guide HTML parsing</td></tr><tr><th scope="row"><a href="https://leafletjs.com/reference-1.9.4.html">Leaflet ↗</a></th><td>1.9.4 · interactive maps</td></tr><tr><th scope="row">SQLite / HTML / CSS / JavaScript</th><td>Storage, templates, styling, browser behavior</td></tr></tbody></table></div>
+      <details class="reference-details"><summary>Dependencies declared by the shared project</summary><p>These are present in AppBuilder9000’s requirements; direct use in ColumbiaGorgeTrails was not found during this review.</p><ul class="dependency-list"><li><a href="https://www.django-rest-framework.org/">Django REST Framework</a> · 3.14.0</li><li><a href="https://django-bootstrap5.readthedocs.io/">django-bootstrap5</a> · 23.3</li><li><a href="https://django-crispy-forms.readthedocs.io/">django-crispy-forms</a> · 2.1</li><li><a href="https://github.com/django-crispy-forms/crispy-bootstrap5">crispy-bootstrap5</a> · 2023.10</li><li><a href="https://textblob.readthedocs.io/">TextBlob</a> · 0.20.1</li></ul><p class="margin-note">Versions describe this project’s files, rather than current release recommendations. The requirements file corrects the pasted crispy-bootstrap5 version from 2023.1 to 2023.10.</p></details></div>
+      <div class="next-steps"><h3>Skills demonstrated</h3><p>Django models and querysets, form validation, template rendering, API response parsing, data provenance, geographic coordinates, and browser events all contribute to the same user workflow.</p><h3>Future work</h3><ul><li>Add focused Django tests for import preservation, partial downloads, source confirmation, and map JSON.</li><li>Measure larger saved collections before choosing pagination or server-side geographic filtering.</li><li>Extend guide parsing beyond the configured Angels Rest page, with explicit route matching.</li></ul><p class="margin-note">The app’s current <code>tests.py</code> contains the default scaffold. This overview makes no claim about automated application test coverage.</p></div></div>
+    </section>
+
+    <section class="publication-note" aria-label="About this overview"><h2>About this overview</h2><p>This page documents the Django application using local images and a saved CodeAtlas snapshot. GitHub Pages serves the HTML, CSS, and JavaScript; running the application requires separate Python hosting. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">About GitHub Pages</a></p><p><a href="#top">Return to overview</a></p></section>
+  </main>
+  </div>
+  <footer class="site-footer"><p><strong>Columbia Gorge Trails</strong><br>A Python & Django project overview · reviewed December 21, 2026</p><details><summary>Sources & overview references</summary><p>App behavior and endpoints were checked against the local ColumbiaGorgeTrails source. Screenshots show the running app. Landscape image: the existing app’s <code>headerImg.jpg</code>. Map imagery in screenshots credits OpenStreetMap contributors.</p><p>Overview examples supplied for structure: <a href="https://github.com/MykolaVoloshyn/python-live-project">Mykola Voloshyn</a>, <a href="https://github.com/natehill22/Python-Live-Project--TTA/blob/main/README.md">Nate Hill</a>, and <a href="https://github.com/Catherine-Condit/Live-Project-Python">Catherine Condit</a>. This project’s text describes the reviewed app.</p></details></footer>
+</body>
+</html>

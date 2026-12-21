@@ -1,0 +1,44 @@
+{
+  "project": "ColumbiaGorgeTrails",
+  "tool": "TreeShape — Code Atlas",
+  "observed_date_utc": "2026-12-21",
+  "source": "User's running local CodeAtlas app at http://localhost:5190/",
+  "collection_method": "Read-only observation of Project atlas, Function flow, and Developer summary UI; manually transcribed snapshot, not a native CodeAtlas export.",
+  "scope": "Selected ColumbiaGorgeTrails app folder; Developer inventory set to All project files; Respect .gitignore enabled.",
+  "metrics": {
+    "code_files_parsed": 53,
+    "files_reported_skipped": 8,
+    "functions_detected": { "total": 189, "python": 75, "javascript": 114, "typescript": 0 },
+    "project_script_files": 9,
+    "inline_script_blocks_detected": 0,
+    "static_script_call_sites": 577,
+    "project_stylesheet_files": 1,
+    "css_selector_rules": 211,
+    "native_forms": 10,
+    "literal_visible_fields_detected": 2,
+    "literal_hidden_inputs_detected": 2,
+    "literal_buttons_detected": 16,
+    "explicit_navigation_regions": 1,
+    "template_documents_listed": 13
+  },
+  "interpretation": [
+    "Counts describe the loaded static source snapshot; they do not measure runtime activity, speed, coverage, or code quality.",
+    "Function counts include parser-detected callbacks and lambdas.",
+    "Django-generated form widgets are not expanded, so literal field counts undercount the rendered forms.",
+    "Some Django static template paths are marked Missing while corresponding local files are listed; do not interpret this alone as a broken asset.",
+    "Dynamic dispatch and implicit exceptions may be unresolved in flowcharts and call relationships.",
+    "The Script calls table can include a header in its displayed item count; 577 is the UI's metric for static call sites."
+  ],
+  "javascript_files": [
+    "static/ColumbiaGorgeTrails/scripts/area-search.js",
+    "static/ColumbiaGorgeTrails/scripts/campground-map.js",
+    "static/ColumbiaGorgeTrails/scripts/depth-scene.js",
+    "static/ColumbiaGorgeTrails/scripts/nearby-trails-map.js",
+    "static/ColumbiaGorgeTrails/scripts/trail-location.js",
+    "static/ColumbiaGorgeTrails/scripts/trail-distance.js",
+    "static/ColumbiaGorgeTrails/scripts/trail-map.js",
+    "static/ColumbiaGorgeTrails/scripts/weather-radar.js",
+    "static/ColumbiaGorgeTrails/scripts/trailhead-map.js"
+  ],
+  "template_documents": ["api.html", "base.html", "details.html", "create.html", "delete.html", "edit.html", "downloads.html", "import_trails.html", "safety.html", "list.html", "save_imported_trail.html", "scrape.html", "home.html"]
+}
