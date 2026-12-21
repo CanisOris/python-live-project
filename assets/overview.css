@@ -150,6 +150,19 @@ tbody tr:nth-child(even) { background: #f8f9f6; }
 .site-footer summary, .site-footer a { color: #fff; }
 .site-footer details p { margin-top: 15px; }
 
+html.image-preview-open { overflow: hidden; }
+.image-preview { width: min(1280px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 1px solid #8e9a86; background: #fff; color: var(--text); overflow: hidden; }
+.image-preview[open] { display: flex; flex-direction: column; }
+.image-preview::backdrop { background: rgb(0 0 0 / 82%); }
+.image-preview-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 16px; flex-shrink: 0; background: var(--forest); }
+.image-preview-header h2 { color: #fff; font-size: 18px; margin: 0; overflow-wrap: anywhere; }
+.image-preview-close { flex-shrink: 0; padding: 8px 13px; min-height: 40px; border: 1px solid #fff; background: #fff; color: var(--forest-dark); cursor: pointer; font-size: 15px; font-weight: 700; }
+.image-preview-close span { font-size: 20px; margin-left: 8px; }
+.image-preview-close:hover { background: #e7eddf; }
+.image-preview-content { min-height: 0; overflow: auto; display: flex; justify-content: center; padding: 12px; background: #101413; }
+.image-preview-content img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 160px); object-fit: contain; }
+.image-preview-help { font-size: 13px; margin: 0; padding: 9px 16px; flex-shrink: 0; }
+
 .design-documents { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0 20px; }
 .design-document { min-width: 0; }
 .design-preview { display: block; padding: 10px; border: 1px solid #737f72; background: #0f1312; }
@@ -167,6 +180,8 @@ tbody tr:nth-child(even) { background: #f8f9f6; }
 .diagram-zoom button:hover:not(:disabled) { background: #e2e9da; }
 .diagram-zoom button:disabled { opacity: .5; cursor: default; }
 .diagram-zoom output { display: inline-block; min-width: 56px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.diagram-close { margin-left: auto; padding: 7px 12px; border: 1px solid var(--forest); background: var(--forest); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.diagram-close:hover { background: var(--forest-dark); color: #fff; }
 .diagram-help, .diagram-file { font-size: 13px; color: var(--muted); margin: 12px 0; }
 .diagram-viewport { height: 68vh; min-height: 340px; max-height: 900px; max-width: 100%; overflow: auto; border: 1px solid #737f72; background: #0f1312; overscroll-behavior: contain; }
 .diagram-canvas { min-width: 100%; min-height: 100%; width: max-content; padding: 16px; display: flex; justify-content: center; align-items: flex-start; }

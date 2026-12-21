@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/trail-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/overview.css">
   <script src="assets/diagram-viewer.js" defer></script>
+  <script src="assets/image-preview.js" defer></script>
 </head>
 <body class="diagram-page">
   <a class="skip-link" href="#diagram-main">Skip to document viewer</a>
@@ -29,6 +30,7 @@
         <button type="button" id="diagram-fit-all" disabled>Fit diagram</button>
         <button type="button" id="diagram-actual-size" disabled>100%</button>
       </div>
+      <a class="diagram-close" href="index.html#design">Close diagram</a>
     </div>
     <h2 id="diagram-title">Application overview</h2>
     <p id="diagram-description">High-level application flow for browsing saved trails, requesting updates, validating edits, and displaying results or messages.</p>
@@ -37,7 +39,7 @@
       <div class="diagram-canvas" id="diagram-canvas"><img id="diagram-image" src="assets/codeatlas-application-overview.png" alt="CodeAtlas application overview: saved trail information, user choices, searches and updates, edit validation, and displayed results" width="2746" height="2712" draggable="false"></div>
     </div>
     <p class="diagram-file" id="diagram-file" role="status">Original export: applicationoverview.png · 2746 × 2712 pixels</p>
-    <p class="document-links"><a id="diagram-original" href="assets/codeatlas-application-overview.png">Open original image</a><a id="diagram-download" href="assets/codeatlas-application-overview.png" download="applicationoverview.png">Download PNG</a><a href="index.html#design">Return to project overview</a></p>
+    <p class="document-links"><a id="diagram-original" href="assets/codeatlas-application-overview.png" data-image-preview data-preview-title="Original diagram image">Open original image</a><a id="diagram-download" href="assets/codeatlas-application-overview.png" download="applicationoverview.png">Download PNG</a><a href="index.html#design">Return to project overview</a></p>
     <noscript><p>The zoom controls need JavaScript. You can open either original export directly: <a href="assets/codeatlas-application-overview.png">application overview</a> or <a href="assets/codeatlas-complete-flowchart.png">complete application flowchart</a>.</p></noscript>
     <p class="margin-note">These images are design documents exported from CodeAtlas and supplied with the project. They describe application flow rather than test execution or performance measurements.</p>
   </main>
